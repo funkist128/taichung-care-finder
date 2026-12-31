@@ -2,6 +2,6 @@
 
 輸入位置，找出臺中市最近的社區照顧關懷據點與醫事C長照站。
 
-網站：https://care.tienyuchang.com/
+網站：https://funkist128.github.io/taichung-care-finder/
 
 資料來源：臺中市政府社會局、臺中市政府衛生局公開資料。內容以各據點公告為準，前往前請先致電確認。
