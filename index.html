@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d6e5b">
+  <meta name="description" content="輸入或定位您的位置，立即找出臺中市離您最近的社區照顧關懷據點與醫事C長照站，並可一鍵撥打電話或導航。">
+  <title>臺中關懷據點・長照站｜找最近的據點</title>
+  <link rel="stylesheet" href="styles.css?v=7">
+
+  <!-- Google Maps JS API bootstrap loader. Nothing is fetched until the first
+       importLibrary() call, so a visitor who never opens the map or types in
+       the search box costs nothing. This key is website-restricted to
+       care.tienyuchang.com (and localhost:8080 for local verification) — it is
+       public by design; the pipeline's server-side key is a different one. -->
+  <script>
+    (g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})({
+      key: "AIzaSyCM5m5bF2MCffVFaeW2PT-nNrbJRpXzVew",
+      v: "weekly",
+      language: "zh-TW",
+      region: "TW",
+    });
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#results">跳到據點結果</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">臺中市 社區照顧關懷據點・醫事C長照站</p>
+      <h1>找最近的關懷據點</h1>
+      <p class="intro">用您目前的位置，或選擇行政區，馬上找出離您最近的社區關懷據點與醫事C長照站，可直接撥打電話或導航前往。</p>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+
+    <!-- Location controls -->
+    <section class="panel" aria-labelledby="loc-title">
+      <h2 id="loc-title" class="panel-title">先告訴我們您在哪裡</h2>
+
+      <button type="button" id="btn-locate" class="btn btn-primary btn-block btn-locate"
+              aria-label="使用我目前的所在位置尋找據點">
+        <span class="btn-emoji" aria-hidden="true">📍</span> 使用我的位置
+      </button>
+
+      <div class="or-divider" role="separator" aria-label="或使用以下方式">
+        <span>或</span>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="district-select">選擇行政區</label>
+        <select id="district-select" class="control select" aria-label="選擇行政區">
+          <option value="">請選擇行政區</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="address-input">或輸入地址、地標</label>
+        <p class="field-hint">打幾個字就好，下面會出現建議，點一下就能選。</p>
+        <div class="search-row combo" id="address-combo" role="combobox"
+             aria-haspopup="listbox" aria-owns="address-suggestions"
+             aria-expanded="false">
+          <input type="text" id="address-input" class="control text-input"
+                 inputmode="text" autocomplete="off" autocorrect="off"
+                 autocapitalize="off" spellcheck="false"
+                 role="searchbox" aria-autocomplete="list"
+                 aria-controls="address-suggestions"
+                 placeholder="例如：大甲區水源路167號"
+                 aria-label="輸入地址或地標">
+          <button type="button" id="btn-search" class="btn btn-secondary btn-search"
+                  aria-label="依輸入的地址搜尋最近據點">
+            <span class="btn-emoji" aria-hidden="true">🔍</span> 搜尋
+          </button>
+        </div>
+        <ul id="address-suggestions" class="suggestions" role="listbox"
+            aria-label="地址建議" hidden></ul>
+      </div>
+
+      <p id="loc-status" class="loc-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Facility-type filter -->
+    <section class="filter" aria-labelledby="category-title">
+      <h2 id="category-title" class="filter-title">想找哪一種據點？<span class="filter-hint">（可不選，不選就全部顯示）</span></h2>
+      <div id="category-chips" class="chip-row" role="group" aria-label="據點類型篩選"></div>
+    </section>
+
+    <!-- Service filter -->
+    <section class="filter" aria-labelledby="filter-title">
+      <h2 id="filter-title" class="filter-title">想找有哪些服務的據點？<span class="filter-hint">（可不選，選了會篩選）</span></h2>
+      <div id="filter-chips" class="chip-row" role="group" aria-label="服務項目篩選"></div>
+    </section>
+
+    <!-- Map toggle -->
+    <div class="map-toggle-row">
+      <button type="button" id="btn-map-toggle" class="btn btn-ghost" aria-expanded="false" aria-controls="map">
+        <span class="btn-emoji" aria-hidden="true">🗺️</span> <span id="map-toggle-label">顯示地圖</span>
+      </button>
+    </div>
+    <section id="map" class="map" hidden aria-label="據點地圖"></section>
+
+    <!-- Results -->
+    <section id="results" aria-labelledby="results-title" tabindex="-1">
+      <h2 id="results-title" class="results-title">附近的據點</h2>
+      <p id="results-summary" class="results-summary" role="status" aria-live="polite"></p>
+      <div id="results-list" class="results-list"></div>
+      <div id="show-more-row" class="show-more-row" hidden>
+        <button type="button" id="btn-show-more" class="btn btn-secondary btn-block">
+          顯示更多據點
+        </button>
+      </div>
+
+      <!-- Services unknown (only when a filter is active) -->
+      <div id="services-unknown-section" class="sub-section" hidden>
+        <h3 class="sub-section-title">服務項目待確認</h3>
+        <p class="sub-section-note">下列據點的服務內容尚未確認，仍為您列出，建議先來電詢問。</p>
+        <p id="services-unknown-count" class="sub-section-note" role="status" aria-live="polite"></p>
+        <div id="services-unknown-list" class="results-list"></div>
+      </div>
+
+      <!-- Unresolved location (only when a district is selected) -->
+      <div id="unresolved-section" class="sub-section" hidden>
+        <h3 class="sub-section-title"><span aria-hidden="true">📍</span> 位置待確認（僅顯示地址）</h3>
+        <p class="sub-section-note">下列據點尚未確認精確位置，無法計算距離，仍為您列出以免遺漏。</p>
+        <div id="unresolved-list" class="results-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p id="footer-source" class="footer-source"></p>
+      <p id="footer-attribution" class="footer-attribution">地圖與地址資料 © Google</p>
+    </div>
+  </footer>
+
+  <script src="app.js?v=7"></script>
+</body>
+</html>

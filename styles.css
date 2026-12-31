@@ -1,0 +1,602 @@
+/* =========================================================================
+   臺中社區照顧關懷據點 — front-end styles
+   Design: calm, warm civic-care identity. Single deep care-green primary
+   with a warm terracotta call-to-action. Oversized type & tap targets for
+   an elderly / non-tech-savvy audience. Mobile-first, works down to 320px.
+   ========================================================================= */
+
+:root {
+  /* Palette */
+  --bg:            #f4f3ee;   /* warm paper */
+  --surface:       #ffffff;
+  --surface-soft:  #eef2f0;   /* chip / soft fills */
+  --ink:           #1c2622;   /* near-black, slight green undertone */
+  --ink-soft:      #46534e;   /* secondary text (AA on white) */
+  --line:          #d7dcd7;
+  --primary:       #0d6e5b;   /* care green */
+  --primary-dark:  #0a5748;
+  --primary-tint:  #e0f0eb;
+  --primary-ink:   #0a5748;
+  --call:          #b8461c;   /* warm terracotta — "phone" action */
+  --call-dark:     #97390f;
+  --caution-bg:    #fdf2e2;
+  --caution-ink:   #8a4b08;
+  --caution-line:  #ecce9a;
+  --danger-ink:    #9a2b1a;
+  --focus:         #1268b3;   /* high-contrast focus ring vs. greens */
+
+  --radius:      14px;
+  --radius-lg:   20px;
+  --shadow:      0 2px 6px rgba(28, 38, 34, 0.08), 0 1px 2px rgba(28, 38, 34, 0.06);
+  --shadow-lg:   0 6px 18px rgba(28, 38, 34, 0.12);
+  --tap:         52px;        /* minimum tap target (> 44px) */
+
+  --font-cjk: "PingFang TC", "PingFang SC", "Microsoft JhengHei",
+              "Noto Sans TC", "Heiti TC", "Hiragino Sans GB",
+              system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 18px;            /* base >= 18px */
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-cjk);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+  overflow-x: hidden;         /* safety: never scroll sideways */
+}
+
+/* Layout container */
+.wrap {
+  width: 100%;
+  max-width: 680px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+img { max-width: 100%; height: auto; }
+
+/* ---------- Skip link & focus ---------- */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 1000;
+  background: var(--primary);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 0 0 var(--radius) var(--radius);
+  font-weight: 700;
+  transition: top .15s ease;
+}
+.skip-link:focus { top: 0; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background: linear-gradient(160deg, #0f7b66 0%, #0b5f4f 100%);
+  color: #fff;
+  padding: 22px 0 30px;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #bfe6dc;
+}
+.site-header h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.7rem, 6.5vw, 2.15rem);
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.intro {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #e5f4ef;
+  max-width: 34em;
+}
+
+/* ---------- Panels / sections ---------- */
+main.wrap { padding-bottom: 40px; }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 20px 18px 22px;
+  margin-top: -16px;          /* tuck under the rounded header */
+  position: relative;
+  box-shadow: var(--shadow-lg);
+}
+.panel-title {
+  margin: 0 0 16px;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.field { margin-top: 16px; }
+.field-label {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+/* ---------- Form controls ---------- */
+.control {
+  width: 100%;
+  min-height: var(--tap);
+  font-family: inherit;
+  font-size: 1.15rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+}
+.control:focus-visible { border-color: var(--primary); }
+
+.select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%230d6e5b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 48px;
+}
+
+.search-row { display: flex; gap: 10px; }
+.search-row .text-input { flex: 1 1 auto; min-width: 0; }
+.search-row .btn-search { flex: 0 0 auto; }
+
+.field-hint {
+  margin: -2px 0 8px;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Address suggestions (Places Autocomplete) ----------
+   Rendered by app.js rather than by Google's built-in widget so the list keeps
+   this site's oversized type and tap targets. Sits in normal flow, not
+   absolutely positioned: on a phone an overlay would cover the 搜尋 button, and
+   pushing the page down is easier to understand than a floating layer. */
+.suggestions {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.suggestion {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: var(--tap);
+  padding: 12px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--line);
+}
+.suggestion:last-child { border-bottom: 0; }
+.suggestion:hover,
+.suggestion.is-active {
+  background: var(--primary-tint);
+}
+.suggestion.is-active { box-shadow: inset 4px 0 0 var(--primary); }
+
+.suggestion-main {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.suggestion-sub {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  line-height: 1.35;
+}
+
+/* ---------- Google Maps info window ---------- */
+.gm-popup {
+  font-family: var(--font-cjk);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  max-width: 240px;
+}
+.gm-popup .popup-nav {
+  display: inline-block;
+  margin-top: 6px;
+  font-weight: 700;
+  color: var(--primary-ink);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--tap);
+  padding: 12px 20px;
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color .15s ease, transform .05s ease, box-shadow .15s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+.btn-emoji { font-size: 1.25em; line-height: 1; }
+.btn-block { width: 100%; }
+
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--primary-ink);
+  border-color: var(--primary);
+}
+.btn-secondary:hover { background: var(--primary-tint); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--primary-ink);
+  border-color: var(--line);
+}
+.btn-ghost:hover { background: var(--surface-soft); }
+
+.btn-locate {
+  font-size: 1.35rem;
+  min-height: 62px;
+  box-shadow: var(--shadow);
+}
+
+/* Call button (warm) */
+.btn-call {
+  background: var(--call);
+  color: #fff;
+  width: 100%;
+  font-size: 1.25rem;
+  min-height: 58px;
+}
+.btn-call:hover { background: var(--call-dark); }
+
+/* Navigate button */
+.btn-nav {
+  background: var(--surface);
+  color: var(--primary-ink);
+  border-color: var(--primary);
+  width: 100%;
+}
+.btn-nav:hover { background: var(--primary-tint); }
+
+/* ---------- OR divider ---------- */
+.or-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 2px 4px;
+  color: var(--ink-soft);
+}
+.or-divider::before,
+.or-divider::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: var(--line);
+  border-radius: 2px;
+}
+.or-divider span { font-weight: 700; font-size: 1rem; }
+
+/* ---------- Location status message ---------- */
+.loc-status {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  border-radius: var(--radius);
+  background: var(--primary-tint);
+  color: var(--primary-ink);
+  display: none;
+}
+.loc-status.show { display: block; }
+.loc-status.is-warn { background: var(--caution-bg); color: var(--caution-ink); }
+.loc-status.is-error { background: #fbe6e2; color: var(--danger-ink); }
+
+/* ---------- Filter chips ---------- */
+.filter { margin-top: 22px; }
+.filter-title {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.filter-hint {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.chip-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip {
+  min-height: 46px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary-ink);
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color .15s ease, color .15s ease;
+}
+.chip:hover { background: var(--primary-tint); }
+.chip[aria-pressed="true"] {
+  background: var(--primary);
+  color: #fff;
+}
+.chip[aria-pressed="true"]::before { content: "✓ "; }
+
+/* ---------- Map ---------- */
+.map-toggle-row { margin-top: 22px; }
+.map {
+  margin-top: 14px;
+  height: 340px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.map:not([hidden]) { display: block; }
+
+/* Distinct reference-point marker (divIcon) */
+.ref-marker {
+  width: 26px;
+  height: 26px;
+  background: var(--call);
+  border: 4px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--call), 0 2px 6px rgba(0,0,0,.4);
+}
+.leaflet-popup-content { font-family: var(--font-cjk); font-size: 1rem; }
+.leaflet-popup-content b { font-size: 1.05rem; }
+.popup-nav {
+  display: inline-block;
+  margin-top: 6px;
+  font-weight: 700;
+  color: var(--primary-ink);
+}
+
+/* ---------- Results ---------- */
+#results { margin-top: 30px; }
+.results-title {
+  margin: 0 0 6px;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+.results-summary {
+  margin: 0 0 16px;
+  font-size: 1rem;
+  color: var(--ink-soft);
+  min-height: 1.2em;
+}
+
+.results-list { display: flex; flex-direction: column; gap: 16px; }
+
+/* Status blocks (loading / empty / error / prompt) */
+.state-block {
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-lg);
+  padding: 28px 20px;
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--ink-soft);
+}
+.state-block.is-error {
+  border-style: solid;
+  border-color: #e7b6ac;
+  background: #fbe6e2;
+  color: var(--danger-ink);
+}
+.state-block .state-emoji { font-size: 2rem; display: block; margin-bottom: 8px; }
+
+/* ---------- Result card ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 18px 16px 20px;
+  box-shadow: var(--shadow);
+}
+.card-name {
+  margin: 0 0 10px;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 10px;
+}
+.meta-place {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+/* Facility type (社會局 關懷據點 / 衛生局 醫事C長照站) — colour-coded, but the
+   label itself carries the meaning, so colour is never the only signal. */
+.cat-pill {
+  font-size: 0.92rem;
+  font-weight: 800;
+  padding: 4px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: var(--surface-soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.cat-pill.cat-social {
+  background: var(--primary-tint);
+  color: var(--primary-ink);
+  border-color: #b6d9cf;
+}
+.cat-pill.cat-medical_c {
+  background: #e6eefb;
+  color: #1a4a86;
+  border-color: #bcd2ee;
+}
+.distance-badge {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  background: var(--primary-tint);
+  color: var(--primary-ink);
+  font-weight: 800;
+  font-size: 1.08rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.distance-badge .dist-label { font-size: 0.8em; font-weight: 700; }
+
+.card-address {
+  margin: 0 0 12px;
+  font-size: 1.08rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.card-cat-note {
+  margin: 0 0 12px;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.card-phone-text {
+  margin: 0 0 8px;
+  font-size: 1.02rem;
+  color: var(--ink-soft);
+}
+.card-hours {
+  margin: 12px 0 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.caution-line {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  font-size: 1rem;
+  line-height: 1.5;
+  background: var(--caution-bg);
+  color: var(--caution-ink);
+  border: 1px solid var(--caution-line);
+  border-radius: var(--radius);
+}
+
+.card-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.tag {
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-size: 0.98rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+
+.card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* ---------- Sub-sections (unknown services / unresolved) ---------- */
+.sub-section {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 2px dashed var(--line);
+}
+.sub-section-title {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.sub-section-note {
+  margin: 0 0 16px;
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+/* Compact card for unresolved (address-only) */
+.card-compact .card-name { font-size: 1.2rem; margin-bottom: 8px; }
+
+.show-more-row { margin-top: 18px; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: 20px;
+  padding: 22px 0 30px;
+  background: #10312a;
+  color: #cfe4dd;
+}
+.footer-source { margin: 0 0 6px; font-size: 0.95rem; line-height: 1.5; }
+.footer-line { display: block; }
+.footer-attribution { margin: 0; font-size: 0.9rem; color: #9fc3ba; }
+
+/* ---------- Wider screens ---------- */
+@media (min-width: 560px) {
+  html { font-size: 19px; }
+  .card-actions { flex-direction: row; }
+  .card-actions .btn { flex: 1 1 0; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
